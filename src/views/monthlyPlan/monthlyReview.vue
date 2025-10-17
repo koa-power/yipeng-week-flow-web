@@ -1,10 +1,10 @@
 <template>
   <div class="main">
     <KPTableQueryMany :event-bus="eventBus" :query-params="queryParams" exclude="orderBy,status,planTimes,pageSize" query-height="180px" border-radius="10px">
-      <KPDatePicker v-model="queryParams.planTimes" type="monthrange" label="计划时间" :span="8" />
+      <KPDatePicker v-model="queryParams.planTimes" type="monthrange" label="计划时间" :span="6" />
       <KPInputText v-model="queryParams.taskName" label="任务名称" :span="6" />
-      <KPSelect v-model="queryParams.priority" label="优先级" :span="5" :options="PriorityEnum" @change="kpSelectChange(eventBus, queryParams)" />
-      <KPSelect v-model="queryParams.status" label="状态" :span="5" :options="PlanStatusReviewEnum" @change="kpSelectChange(eventBus, queryParams)" />
+      <KPSelect v-model="queryParams.priority" label="优先级" :span="6" :options="PriorityEnum" @change="kpSelectChange(eventBus, queryParams)" />
+      <KPSelect v-model="queryParams.status" label="状态" :span="6" :options="PlanStatusReviewEnum" @change="kpSelectChange(eventBus, queryParams)" />
       <KPTreeSelectApi v-model="queryParams.deptId" label="部门" api="/dept/select" :api-params="{ isTree: 1 }" :span="6" @change="kpSelectChange(eventBus, queryParams)" />
       <KPTreeSelectApi v-model="queryParams.postId" label="岗位" api="/post/select" :span="6" @change="kpSelectChange(eventBus, queryParams)" />
       <KPInputText v-model="queryParams.projectName" label="项目名称" :span="6" />

@@ -1,10 +1,10 @@
 <template>
   <div class="main">
     <KPTableQueryMany :event-bus="eventBus" :query-params="queryParams" exclude="orderBy,planTimes" query-height="180px" border-radius="10px">
-      <KPDatePicker v-model="queryParams.planTimes" type="monthrange" label="计划时间" :span="8" />
+      <KPDatePicker v-model="queryParams.planTimes" type="monthrange" label="计划时间" :span="6" />
       <KPInputText v-model="queryParams.taskName" label="任务名称" :span="6" />
-      <KPSelect v-model="queryParams.priority" label="优先级" :span="5" :options="PriorityEnum" @change="kpSelectChange(eventBus, queryParams)" />
-      <KPSelect v-model="queryParams.status" label="状态" :span="5" :options="PlanStatusReviewEnum" @change="kpSelectChange(eventBus, queryParams)" />
+      <KPSelect v-model="queryParams.priority" label="优先级" :span="6" :options="PriorityEnum" @change="kpSelectChange(eventBus, queryParams)" />
+      <KPSelect v-model="queryParams.status" label="状态" :span="6" :options="PlanStatusReviewEnum" @change="kpSelectChange(eventBus, queryParams)" />
       <KPTreeSelectApi v-model="queryParams.deptId" label="部门" api="/dept/select" :api-params="{ isTree: 1 }" :span="6" @change="kpSelectChange(eventBus, queryParams)" />
       <KPTreeSelectApi v-model="queryParams.postId" label="岗位" api="/post/select" :span="6" @change="kpSelectChange(eventBus, queryParams)" />
       <KPInputText v-model="queryParams.projectName" label="项目名称" :span="6" />
@@ -98,13 +98,13 @@ let tableColumn: TableColumn[] = [
   { prop: "taskName", label: "任务名称", sort: true, width: 200 },
   { prop: "projectName", label: "项目名称", sort: true, width: 160 },
   { prop: "userNamss", label: "负责人", sort: true, width: 150 },
+  { prop: "priority", label: "优先级", sort: true, render: { 1: "紧急", 2: "高", 3: "中", 4: "低", 5: "规划调研" }, tag: { 1: "danger", 2: "danger", 3: "warning", 4: "success", 5: "info" }, width: 110 },
+  { prop: "progress", label: "进度", sort: true, type: "progress", width: 150 },
+  { prop: "status", label: "状态", sort: true, render: { 1: "草稿", 2: "待审核", 3: "审核成功(待拆分)", 4: "审核驳回", 5: "进行中", 6: "已完成", 7: "逾期" }, width: 110 },
   { prop: "postId", label: "岗位", sort: true, translate: { api: "/api/post/query/ids/list", responseLabelKey: "postName" }, width: 120 },
   { prop: "deptId", label: "部门", sort: true, translate: { api: "/api/dept/query/ids/list", responseLabelKey: "deptName" }, width: 140 },
-  { prop: "priority", label: "优先级", sort: true, render: { 1: "紧急", 2: "高", 3: "中", 4: "低", 5: "规划调研" }, tag: { 1: "danger", 2: "danger", 3: "warning", 4: "success", 5: "info" } },
-  { prop: "endDate", label: "完成时间", width: 100 },
-  { prop: "status", label: "状态", sort: true, render: { 1: "草稿", 2: "待审核", 3: "审核成功(待拆分)", 4: "审核驳回", 5: "进行中", 6: "已完成", 7: "逾期" }, width: 110 },
-  { prop: "progress", label: "进度", sort: true, type: "progress", width: 150 },
-  { prop: "createUserName", label: "创建用户", sort: true },
+  { prop: "endDate", label: "完成时间", width: 110 },
+  { prop: "createUserName", label: "创建用户", sort: true, width: 120 },
   { prop: "createDate", label: "创建时间", sort: true, width: 160 }
 ]
 /**
