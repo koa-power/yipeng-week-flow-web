@@ -115,10 +115,10 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, reactive, ref } from "vue"
 import { postJson } from "@/api/common"
-import { splitMonthIntoWeeks } from "@/utils/date"
-import { generateRandomColor } from "@/utils/color"
-import { barChartByGroups, doughnutChart } from "@/utils/echarts"
-import { CardItem } from "@/utils/data/systemData"
+import { splitMonthIntoWeeks } from "@/utils/kp/tool/date"
+import { generateRandomColor } from "@//utils/kp/tool/color"
+import { barChartByGroups, doughnutChart } from "@/utils/kp/tool/echarts"
+import { CardItem } from "@/utils/kp/data/systemData"
 import { projectCode, serverPath } from "@/utils/serverPath"
 import dayjs from "dayjs"
 

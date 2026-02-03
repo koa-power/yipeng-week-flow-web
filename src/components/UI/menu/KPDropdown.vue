@@ -26,11 +26,7 @@ const props = withDefaults(
     content?: string // 主按钮文本内容
     placement?: "top" | "top-start" | "top-end" | "bottom" | "bottom-start" | "bottom-end" | "left" | "left-start" | "left-end" | "right" | "right-start" | "right-end" // 下拉框出现的位置
     size?: "large" | "default" | "small" // 尺寸
-    link?: boolean // 是否为链接按钮
-    circle?: boolean // 是否为圆形按钮
-    type?: "default" | "primary" | "success" | "warning" | "danger" | "info" | "" | "text" // 按钮类型
     icon?: string // 图标
-    round?: boolean // 是否为圆角按钮
     textColor?: string // 其他文字和图标的颜色
     contentColor?: string // content 文字颜色
     fontSize?: number // 文字大小
@@ -51,10 +47,6 @@ const props = withDefaults(
   {
     placement: "bottom",
     size: "large",
-    link: false,
-    circle: false,
-    type: "primary",
-    round: false,
     textColor: "var(--el-color-primary)",
     items: () => [],
     trigger: "hover",

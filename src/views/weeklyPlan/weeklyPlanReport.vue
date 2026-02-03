@@ -138,15 +138,15 @@
 
 <script setup lang="ts">
 import { onMounted, reactive, ref } from "vue"
-import { now, splitMonthIntoWeeks } from "@/utils/date"
-import { barChartByGroups, doughnutChart } from "@/utils/echarts"
-import { WeelPriorityEnum } from "@/utils/data/serviceData"
-import { kpSelectChange } from "@/utils/list"
+import { now, splitMonthIntoWeeks } from "@/utils/kp/tool/date"
+import { barChartByGroups, doughnutChart } from "@/utils/kp/tool/echarts"
+import { WeelPriorityEnum } from "@/utils/kp/data/serviceData"
+import { kpSelectChange } from "@/utils/kp/tool/list"
 import mitt from "mitt"
 import { postJson } from "@/api/common"
-import { removeEmptyAndNull } from "@/utils/json"
+import { removeEmptyAndNull } from "@/utils/kp/tool/json"
 import { serverPath } from "@/utils/serverPath"
-import { DetailsColumn, OperateEnum, TableDialogColumn } from "@/utils/data/systemData"
+import { DetailsColumn, OperateEnum, TableDialogColumn } from "@/utils/kp/data/systemData"
 import { message, selectMessageBox } from "@/utils/message"
 import dayjs from "dayjs"
 

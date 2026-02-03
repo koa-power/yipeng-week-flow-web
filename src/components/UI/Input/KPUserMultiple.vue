@@ -1,6 +1,13 @@
 <template>
   <el-col :span="span">
-    <el-form-item :label="label" :style="{ width: width }" :prop="prop" :rules="rules" v-loading="userSelectLoading">
+    <el-form-item v-loading="userSelectLoading" :label="label" :style="{ width: width }" :prop="prop" :rules="rules">
+      <template v-if="tipBody" v-slot:label>
+        <span>{{ label }}</span>
+        <el-tooltip class="box-item" effect="dark" :content="tipBody" :placement="tipPlacement">
+          <IconifyIconOnline icon="ep:question-filled" />
+        </el-tooltip>
+      </template>
+
       <el-select v-model="localValue" :placeholder="'请选择' + label" :multiple="true" collapse-tags :max-collapse-tags="maxTags" :empty-values="[null, undefined]" :value-on-clear="null" filterable :disabled="disabled" @click="handleClick" @change="handleChange">
         <!--				<el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value"/>-->
         <!-- 动态生成选项：使用已选用户列表作为选项源 -->
@@ -35,7 +42,7 @@
                 <el-table-column prop="jobNumber" label="工号" align="center" />
                 <el-table-column prop="realName" label="姓名" align="center" />
                 <el-table-column prop="nickName" label="昵称" align="center" />
-                <el-table-column type="sex" label="性别" align="center">
+                <el-table-column prop="sex" label="性别" align="center">
                   <template #default="{ row }">
                     {{ row.sex === 1 ? "男" : row.sex === 0 ? "女" : "未知" }}
                   </template>
@@ -60,7 +67,7 @@
             <el-card shadow="hover">
               <template #header>已选择用户列表</template>
 
-              <el-table ref="table" :data="dataListRight" v-loading="loadingRight" header-cell-class-name="el-table-header-cell" highlight-current-row @selection-change="multiSelectRight" fit allow-drag-last-column show-overflow-tooltip>
+              <el-table ref="table" v-loading="loadingRight" :data="dataListRight" header-cell-class-name="el-table-header-cell" highlight-current-row fit allow-drag-last-column show-overflow-tooltip @selection-change="multiSelectRight">
                 <el-table-column type="selection" width="30" align="center" />
                 <el-table-column type="index" width="70" label="头像" align="center">
                   <template #default="{ row }">
@@ -71,7 +78,7 @@
                 <el-table-column prop="jobNumber" label="工号" align="center" />
                 <el-table-column prop="realName" label="姓名" align="center" />
                 <el-table-column prop="nickName" label="昵称" align="center" />
-                <el-table-column type="sex" label="性别" align="center">
+                <el-table-column prop="sex" label="性别" align="center">
                   <template #default="{ row }">
                     {{ row.sex === 1 ? "男" : row.sex === 0 ? "女" : "未知" }}
                   </template>
@@ -90,22 +97,22 @@
 <script lang="ts" setup name="KPUserMultiple">
 import { computed, onMounted, reactive, ref, watch } from "vue"
 import KPDialog from "@/components/UI/Dialog/KPDialog.vue"
-import { kpSelectChange } from "@/utils/list"
-import { UserSexEnum } from "@/utils/data/serviceData"
+import { kpSelectChange } from "@/utils/kp/tool/list"
+import { UserSexEnum } from "@/utils/kp/data/serviceData"
 import Avatar from "@/assets/user.png"
 import KPTreeSelectApi from "@/components/UI/Input/KPTreeSelectApi.vue"
 import KPAvatar from "@/components/UI/Input/KPAvatar.vue"
-import { PageData } from "@/utils/data/systemData"
+import { PageData } from "@/utils/kp/data/systemData"
 import mitt from "mitt"
 import { ResultTable } from "@/config/requestType"
 import { postJson } from "@/api/common"
-import { removeEmptyAndNull } from "@/utils/json"
+import { removeEmptyAndNull } from "@/utils/kp/tool/json"
 import { message } from "@/utils/message"
 
 // 接收父组件的值
 const props = withDefaults(
   defineProps<{
-    modelValue: string | Array<string> // 绑定的值
+    modelValue: string | Array<string> | null // 绑定的值
     label: string // 表单项的标签
     width?: string // 整个表单项的宽度，默认为 '17%'
     prop?: string // 表单验证的属性
@@ -113,12 +120,15 @@ const props = withDefaults(
     span?: number // 宽度间隔 最大 24
     rules?: any // 表单验证规则
     maxTags?: number // 最多显示的标签数量
+    tipBody?: string // 新增：输入框的提示信息
+    tipPlacement?: "top" | "top-start" | "top-end" | "bottom" | "bottom-start" | "bottom-end" | "left" | "left-start" | "left-end" | "right" | "right-start" | "right-end"
   }>(),
   {
     width: "100%",
     disabled: false,
     span: 24,
-    maxTags: 1
+    maxTags: 1,
+    tipPlacement: "right"
   }
 )
 
@@ -359,8 +369,8 @@ eventBus.on("queryList", () => {
 
 // 定义 emit 事件
 const emit = defineEmits<{
-  (e: "update:modelValue", value: string | Array<string>): void
-  (e: "change", value: string | Array<string>): void
+  (e: "update:modelValue", value: string | Array<string> | null): void
+  (e: "change", value: string | Array<string> | null): void
 }>()
 
 // 使用计算属性实现双向绑定
@@ -368,13 +378,13 @@ const localValue = computed({
   get() {
     return props.modelValue // 直接返回string或string数组
   },
-  set(value: string | Array<string>) {
+  set(value: string | Array<string> | null) {
     emit("update:modelValue", value)
   }
 })
 
 // 处理 change 事件
-const handleChange = async (value: string | Array<string>) => {
+const handleChange = async (value: string | Array<string> | null) => {
   await initTableData()
   emit("change", value)
 }

@@ -1,5 +1,5 @@
 <template>
-  <el-dialog v-model="dialogVisible" :title="dialogTitle" :modal="true" center draggable :width="width" :destroy-on-close="true" close-on-press-escape="false" :show-close="false" :close-on-click-modal="false" :fullscreen="dialogFulls">
+  <el-dialog v-model="dialogVisible" :title="dialogTitle" :modal="true" center draggable :width="width" :destroy-on-close="true" :close-on-press-escape="false" :show-close="false" :close-on-click-modal="false" :fullscreen="dialogFulls" :top="top">
     <template #header>
       <el-row :gutter="20">
         <el-col :span="12" style="text-align: left">
@@ -19,14 +19,14 @@
         <el-card shadow="hover" class="custom-card" v-if="isBorder">
           <el-form :model="editParams" ref="editRef" :rules="rules" :inline="true" class="demo-form-inline" :label-width="labelWidth">
             <el-row :gutter="30">
-              <slot />
+              <slot :type="useType" :isAdd="useType === OperateEnum.add" :isUpdate="useType === OperateEnum.update" />
             </el-row>
           </el-form>
         </el-card>
 
         <el-form :model="editParams" ref="editRef" :rules="rules" :inline="true" class="demo-form-inline" :label-width="labelWidth" v-else>
           <el-row :gutter="30">
-            <slot />
+            <slot :type="useType" :isAdd="useType === OperateEnum.add" :isUpdate="useType === OperateEnum.update" />
           </el-row>
         </el-form>
       </div>
@@ -49,8 +49,8 @@ import { toReactive } from "@vueuse/core"
 import { addTableData, queryTableDetails, reviewTableData, updateTableData } from "@/api/table"
 import { message, numberMessageBox } from "@/utils/message"
 import { Emitter } from "mitt"
-import { removeEmptyAndNull } from "@/utils/json"
-import { OperateEnum } from "@/utils/data/systemData"
+import { removeEmptyAndNull } from "@/utils/kp/tool/json"
+import { OperateEnum } from "@/utils/kp/data/systemData"
 import { serverPath } from "@/utils/serverPath"
 
 // 接收父组件的值
@@ -73,6 +73,7 @@ const props = withDefaults(
     queryParams?: any // 查询参数  如果有其他查询条件 就传入这个
     afterSaveOpenEditDialog?: (editParams: any) => any | Promise<any> // 打开模态框修改功能后修改editParams默认值
     apiPath?: string // 请求的api地址
+    top?: string // top 对话框距离顶部的距离
   }>(),
   {
     width: "55%",
@@ -80,7 +81,8 @@ const props = withDefaults(
     queryParams: () => ({ pageNum: 1, pageSize: 10 }),
     labelWidth: "100px",
     afterSaveOpenEditDialog: editParams => editParams, // 默认不做修改
-    apiPath: serverPath.authentication
+    apiPath: serverPath.authentication,
+    top: "15vh"
   }
 )
 
